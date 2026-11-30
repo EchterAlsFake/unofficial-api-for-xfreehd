@@ -289,8 +289,8 @@ class Video(BaseMedia):
             d_val = _parse_count(dislikes)
             if l_val is not None and d_val is not None and (l_val + d_val > 0):
                 rating = f"{round((l_val / (l_val + d_val)) * 100)}%"
-        if not rating:
-            rate_el = parser.css_first("div.video-rating-new b, span.rating-percent")
+        if not rating and h1_el is not None and h1_el.parent is not None:
+            rate_el = h1_el.parent.css_first("div.video-rating-new b, span.rating-percent")
             if rate_el and rate_el.text(strip=True):
                 r_txt = rate_el.text(strip=True)
                 if "%" in r_txt:

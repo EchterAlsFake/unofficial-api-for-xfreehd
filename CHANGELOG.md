@@ -1,3 +1,7 @@
+# 2.0.1 — 2026-11-30
+
+- Scope the fallback rating to the requested video so a private page cannot pick up a recommendation's rating.
+
 # 2.0.0
 
 Release 2.0.0

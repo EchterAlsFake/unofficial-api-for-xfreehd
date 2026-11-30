@@ -106,9 +106,9 @@ def test_extract_sample_html():
 
 
 @pytest.mark.asyncio
-async def test_all():
+async def test_all(tmp_path):
     client = Client()
-    url = "https://beta.xfreehd.com/video/1092426/jmonn-omg-the-latest-cchd-23-10-26"
+    url = "https://beta.xfreehd.com/video/1088176"
     video = await client.get_video(url)
     assert isinstance(video.title, str) and len(video.title) > 0
     assert isinstance(video.likes, str) and len(video.likes) > 0
@@ -128,9 +128,27 @@ async def test_all():
     assert isinstance(video.rating, str) and len(video.rating) > 0
     assert video.video_qualities() == [480, 720]
     assert video.is_private is False
-    assert video.video_id == "1092426"
-    assert await video.download(DownloadConfigRAW(quality="sd")) is True
-    assert await video.download(DownloadConfigRAW(quality="hd")) is True
+    assert video.video_id == "1088176"
+    assert await video.download(DownloadConfigRAW(quality="sd", path=tmp_path / "sd.mp4", no_title=True)) is True
+    assert await video.download(DownloadConfigRAW(quality="hd", path=tmp_path / "hd.mp4", no_title=True)) is True
+
+
+@pytest.mark.asyncio
+async def test_private_video_excludes_recommendation_rating():
+    from base_api import BaseCore
+    from selectolax.lexbor import LexborHTMLParser
+
+    url = "https://beta.xfreehd.com/video/1092426"
+    async with BaseCore() as core:
+        page = LexborHTMLParser(await core.fetch_text(url))
+        assert page.css_first(".video-private-container")
+        assert page.css_first(".thumb-overlay .video-rating-new b")
+
+        video = await Client(core).get_video(url)
+        assert video.is_private
+        assert video.likes is None and video.dislikes is None
+        assert video.rating is None
+        assert video.cdn_urls == []
 
 
 @pytest.mark.asyncio
