@@ -69,6 +69,7 @@ class Video(BaseMedia):
     url: str
     core: BaseCore
     video_id: str | None = None
+    hd_badge: bool | None = None
     title: str | None = media_field("html")
     likes: str | None = media_field("html")
     dislikes: str | None = media_field("html")

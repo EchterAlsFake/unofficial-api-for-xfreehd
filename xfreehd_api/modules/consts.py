@@ -49,7 +49,8 @@ def extractor_search(html_content: str) -> list[dict]:
             "thumbnail": thumb_url,
             "length": duration,
             "views": views,
-            "rating": rating
+            "rating": rating,
+            "hd_badge": node.css_first(".hd-text-icon") is not None,
         })
 
     return video_list

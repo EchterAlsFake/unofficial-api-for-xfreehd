@@ -1,3 +1,8 @@
+# 2.1.0 — 2026-12-24
+
+- Read `hd_badge` from the search card. This flag records what the listing displays. Use the video sources to determine which resolutions are downloadable.
+- Requires `eaf-base-api>=5.1.0`.
+
 # 2.0.1 — 2026-11-30
 
 - Scope the fallback rating to the requested video so a private page cannot pick up a recommendation's rating.
